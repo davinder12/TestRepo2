@@ -72,82 +72,28 @@
     <!-- Salesforce Embedded Service Chat -->
     <!-- ====================================== -->
 
-    <script
-        type="text/javascript"
-        src="https://service.force.com/embeddedservice/5.0/esw.min.js">
-    </script>
+   <script type='text/javascript'>
+	function initEmbeddedMessaging() {
+		try {
+			embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
 
-    <script type="text/javascript">
-
-        var initESW = function(gslbBaseURL) {
-
-            embedded_svc.settings.displayHelpButton = true;
-
-            embedded_svc.settings.language = '';
-
-            // Chat Settings
-            embedded_svc.settings.enabledFeatures = ['LiveAgent'];
-
-            embedded_svc.settings.entryFeature = 'LiveAgent';
-
-            // Initialize Salesforce Embedded Service Chat
-            embedded_svc.init(
-
-                'https://resilient-impala-1tfbxp-dev-ed.trailblaze.my.salesforce.com',
-
-                'https://resilient-impala-1tfbxp-dev-ed.trailblaze.my.salesforce-sites.com/liveAgentSetupFlow',
-
-                gslbBaseURL,
-
-                '00DNS00000fGKmZ',
-
-                'second_user',
-
-                {
-                    baseLiveAgentContentURL:
-                        'https://c.la11-core1.sfdc-y37hzm.salesforceliveagent.com/content',
-
-                    deploymentId:
-                        '572NS00000SZzdB',
-
-                    buttonId:
-                        '573NS000007PbwP',
-
-                    baseLiveAgentURL:
-                        'https://d.la11-core1.sfdc-y37hzm.salesforceliveagent.com/chat',
-
-                    eswLiveAgentDevName:
-                        'second_user',
-
-                    isOfflineSupportEnabled: false
-                }
-            );
-        };
+			embeddedservice_bootstrap.init(
+				'00Dak00001VrJrl',
+				'Message_Chat',
+				'https://orgfarm-1cd647a8e4-dev-ed.develop.my.site.com/ESWMessageChat1796795367376',
+				{
+					scrt2URL: 'https://orgfarm-1cd647a8e4-dev-ed.develop.my.salesforce-scrt.com'
+				}
+			);
+		} catch (err) {
+			console.error('Error loading Embedded Messaging: ', err);
+		}
+	};
+</script>
+<script type='text/javascript' src='https://orgfarm-1cd647a8e4-dev-ed.develop.my.site.com/ESWMessageChat1796795367376/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
 
 
-        // Load Salesforce Embedded Service JavaScript
-        if (!window.embedded_svc) {
-
-            var s = document.createElement('script');
-
-            s.setAttribute(
-                'src',
-                'https://resilient-impala-1tfbxp-dev-ed.trailblaze.my.salesforce.com/embeddedservice/5.0/esw.min.js'
-            );
-
-            s.onload = function() {
-                initESW(null);
-            };
-
-            document.body.appendChild(s);
-
-        } else {
-
-            initESW('https://service.force.com');
-
-        }
-
-    </script>
+   
 
 </body>
 </html>

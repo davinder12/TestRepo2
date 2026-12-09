@@ -3,5 +3,27 @@
 <body>
     <h1>My Heading</h1>
     <p>My body text goes here.</p>
+<script type='text/javascript'>
+	function initEmbeddedMessaging() {
+		try {
+			embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
+
+			embeddedservice_bootstrap.init(
+				'00Dak00001VrJrl',
+				'Message_Chat',
+				'https://orgfarm-1cd647a8e4-dev-ed.develop.my.site.com/ESWMessageChat1796795367376',
+				{
+					scrt2URL: 'https://orgfarm-1cd647a8e4-dev-ed.develop.my.salesforce-scrt.com'
+				}
+			);
+		} catch (err) {
+			console.error('Error loading Embedded Messaging: ', err);
+		}
+	};
+</script>
+<script type='text/javascript' src='https://orgfarm-1cd647a8e4-dev-ed.develop.my.site.com/ESWMessageChat1796795367376/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
+
+
+
 </body>
 </html>
